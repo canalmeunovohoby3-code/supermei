@@ -66,7 +66,11 @@ export function ClubSection() {
             />
           </Reveal>
 
-          <Reveal variant="tilt" delay={120} className="lg:col-span-5">
+          <Reveal
+            variant="tilt"
+            delay={120}
+            className="lg:relative lg:col-span-5 lg:-top-10"
+          >
             <div className="relative overflow-hidden rounded-2xl border border-lime/20 bg-lime/[0.05] p-6 sm:p-7">
               <div
                 aria-hidden="true"
