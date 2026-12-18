@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 84px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink text-mist-300 antialiased;
+    font-feature-settings: "ss01" on, "cv11" on;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #bafd02;
+    color: #01091c;
+  }
+
+  :focus-visible {
+    outline: 2px solid #bafd02;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-white;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  .text-gradient-lime {
+    background: linear-gradient(100deg, #fefffa 0%, #d8ff6e 55%, #bafd02 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-ink {
+    background: linear-gradient(110deg, #01091c 10%, #0c2249 60%, #3c5878 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer utilities {
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(157, 175, 195, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(157, 175, 195, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(1, 9, 28, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(1, 9, 28, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-dots-dark {
+    background-image: radial-gradient(rgba(157, 175, 195, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .glass-dark {
+    background: rgba(1, 9, 28, 0.78);
+    backdrop-filter: saturate(140%) blur(18px);
+    -webkit-backdrop-filter: saturate(140%) blur(18px);
+  }
+
+  .ring-hairline {
+    box-shadow: inset 0 0 0 1px rgba(157, 175, 195, 0.16);
+  }
+
+  .ring-hairline-light {
+    box-shadow: inset 0 0 0 1px rgba(1, 9, 28, 0.08);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* ============================================================
+     EFEITOS DE ENTRADA POR SEÇÃO
+     Cada seção usa uma variante diferente (definida via data-variant):
+     up | left | right | zoom | blur | flip | clip | tilt
+     ============================================================ */
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-variant="up"] {
+    transform: translate3d(0, 28px, 0);
+  }
+
+  .reveal[data-variant="left"] {
+    transform: translate3d(-42px, 0, 0);
+  }
+
+  .reveal[data-variant="right"] {
+    transform: translate3d(42px, 0, 0);
+  }
+
+  .reveal[data-variant="zoom"] {
+    transform: scale(0.9);
+  }
+
+  .reveal[data-variant="blur"] {
+    transform: translate3d(0, 16px, 0) scale(1.02);
+    filter: blur(12px);
+  }
+
+  .reveal[data-variant="flip"] {
+    transform: perspective(1100px) rotateX(14deg) translate3d(0, 30px, -40px);
+    transform-origin: 50% 0%;
+  }
+
+  .reveal[data-variant="tilt"] {
+    transform: translate3d(0, 30px, 0) rotate(-2.2deg) scale(0.96);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Variante cortina: o clip-path fica em um elemento interno para que
+     o IntersectionObserver continue "enxergando" o bloco externo. */
+  .reveal-clip {
+    position: relative;
+  }
+
+  .reveal-clip-inner {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform, clip-path;
+  }
+
+  .reveal-clip-inner.is-visible {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+/* As animações de entrada e os efeitos ambiente permanecem sempre ativos,
+   independentemente da preferência de movimento reduzido do sistema. */
+
+/* ============================================================
+   GRÁFICOS ILUSTRATIVOS EM MOVIMENTO CONTÍNUO
+   ============================================================ */
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chart-bar-wave 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.chart-bar--exit {
+  animation-duration: 4.2s;
+}
+
+@keyframes chart-bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.68);
+  }
+  35% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.82);
+  }
+}
+
+.chart-donut-ring {
+  transform-origin: 80px 80px;
+  animation: chart-donut-spin 26s linear infinite;
+  will-change: transform;
+}
+
+@keyframes chart-donut-spin {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
