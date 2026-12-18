@@ -15,30 +15,31 @@ import { Reveal } from "@/components/ui/Reveal";
 type EcosystemNode = {
   label: string;
   icon: LucideIcon;
-  /** posição em % para o diagrama desktop */
-  left: string;
-  top: string;
 };
 
 const nodes: EcosystemNode[] = [
-  { label: "Finanças", icon: Wallet, left: "20%", top: "28%" },
-  { label: "Clientes", icon: UserRound, left: "50%", top: "12%" },
-  { label: "Produtos", icon: Package, left: "78%", top: "26%" },
-  { label: "Estoque", icon: Boxes, left: "86%", top: "60%" },
-  { label: "Vendas", icon: ShoppingCart, left: "68%", top: "83%" },
-  { label: "Equipe", icon: Users, left: "34%", top: "84%" },
-  { label: "Fornecedores", icon: Handshake, left: "14%", top: "60%" },
+  { label: "Finanças", icon: Wallet },
+  { label: "Clientes", icon: UserRound },
+  { label: "Produtos", icon: Package },
+  { label: "Estoque", icon: Boxes },
+  { label: "Vendas", icon: ShoppingCart },
+  { label: "Equipe", icon: Users },
+  { label: "Fornecedores", icon: Handshake },
 ];
 
-const connections = [
-  "M460 270 Q330 190 200 164",
-  "M460 270 Q440 165 460 92",
-  "M460 270 Q600 180 702 150",
-  "M460 270 Q640 280 766 318",
-  "M460 270 Q560 380 618 430",
-  "M460 270 Q380 380 336 438",
-  "M460 270 Q290 292 162 318",
-];
+const ORBIT_RADIUS = 238;
+
+/** Distribui as opções em órbita circular ao redor do hub central. */
+const orbitNodes = nodes.map((node, index) => {
+  const angle = -90 + (360 / nodes.length) * index;
+  const radians = (angle * Math.PI) / 180;
+  return {
+    ...node,
+    angle,
+    x: Math.cos(radians) * ORBIT_RADIUS,
+    y: Math.sin(radians) * ORBIT_RADIUS,
+  };
+});
 
 function Hub({ className = "" }: { className?: string }) {
   return (
@@ -72,61 +73,59 @@ function NodePill({ node }: { node: EcosystemNode }) {
 function DesktopDiagram() {
   return (
     <div className="relative mx-auto hidden h-[540px] w-full max-w-[920px] lg:block">
+      {/* brilho central */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/[0.14] blur-[80px] animate-glow-pulse"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/[0.14] blur-[80px] animate-glow-pulse"
       />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 920 540"
-        className="absolute inset-0 h-full w-full"
-        fill="none"
-      >
-        <ellipse
-          cx="460"
-          cy="270"
-          rx="352"
-          ry="212"
-          stroke="rgba(1,9,28,0.09)"
-          strokeDasharray="3 8"
-          strokeWidth="1"
-          className="animate-spin-slow"
-          style={{ transformBox: "fill-box", transformOrigin: "center" }}
-        />
-        <circle
-          cx="460"
-          cy="270"
-          r="118"
-          stroke="rgba(1,9,28,0.07)"
-          strokeWidth="1"
-        />
-        {connections.map((path) => (
-          <path
-            key={path}
-            d={path}
-            stroke="rgba(95,114,136,0.45)"
-            strokeWidth="1.3"
-            strokeDasharray="4 6"
-            strokeLinecap="round"
-          />
-        ))}
-      </svg>
 
-      {/* hub central */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div className="absolute left-1/2 top-1/2 h-[204px] w-[204px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-ink/15" />
-        <Hub className="relative h-[168px] w-[168px]" />
+      {/* anel externo tracejado girando junto com as opções */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[504px] w-[504px] -translate-x-1/2 -translate-y-1/2"
+      >
+        <div className="orbit-spin h-full w-full rounded-full border border-dashed border-ink/[0.14]" />
       </div>
 
-      {nodes.map((node) => (
-        <div
-          key={node.label}
-          className="absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ left: node.left, top: node.top }}
-        >
-          <NodePill node={node} />
+      {/* anel interno estático */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/[0.06]"
+      />
+
+      {/* órbita infinita: linhas e opções giram ao redor do app */}
+      <div className="orbit-spin pointer-events-none absolute left-1/2 top-1/2 h-0 w-0">
+        {orbitNodes.map((node) => (
+          <span
+            key={`spoke-${node.label}`}
+            aria-hidden="true"
+            className="absolute left-[106px] top-0 h-px w-[134px] bg-gradient-to-r from-transparent via-ink/15 to-ink/30"
+            style={{
+              transform: `rotate(${node.angle}deg)`,
+              transformOrigin: "-106px 0px",
+            }}
+          />
+        ))}
+        {orbitNodes.map((node) => (
+          <div
+            key={node.label}
+            className="absolute flex h-0 w-0 items-center justify-center"
+            style={{ left: `${node.x}px`, top: `${node.y}px` }}
+          >
+            <div className="orbit-counter">
+              <NodePill node={node} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* hub central */}
+      <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+        <div className="absolute left-1/2 top-1/2 h-[204px] w-[204px] -translate-x-1/2 -translate-y-1/2">
+          <div className="orbit-spin-slow h-full w-full rounded-full border border-dashed border-ink/15" />
         </div>
-      ))}
+        <Hub className="relative h-[168px] w-[168px]" />
+      </div>
     </div>
   );
 }
