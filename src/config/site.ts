@@ -60,13 +60,12 @@ export const siteConfig = {
 export const appHref: string = siteConfig.appUrl || "/contato";
 
 export const mainNav: NavItem[] = [
-  { label: "Início", href: "/#inicio" },
+  { label: "Início", href: "/" },
   { label: "Plataforma", href: "/#plataforma" },
   { label: "Gestão Financeira", href: "/#gestao-financeira" },
   { label: "Gestão Comercial", href: "/#gestao-comercial" },
   { label: "SuperMei Pro", href: "/#supermei-pro" },
   { label: "Clube de Fornecedores", href: "/#clube-de-fornecedores" },
-  { label: "Planos", href: "/#planos" },
   { label: "Contato", href: "/contato" },
 ];
 
@@ -76,7 +75,6 @@ export const footerNav = {
     { label: "Gestão Comercial", href: "/#gestao-comercial" },
     { label: "SuperMei Pro", href: "/#supermei-pro" },
     { label: "Clube de Fornecedores", href: "/#clube-de-fornecedores" },
-    { label: "Planos", href: "/#planos" },
     { label: "Contato", href: "/contato" },
   ],
   institucional: [

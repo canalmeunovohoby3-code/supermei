@@ -69,7 +69,7 @@ export function Header() {
 
             {/* Navegação desktop */}
             <nav aria-label="Navegação principal" className="hidden shrink-0 xl:block">
-              <ul className="flex items-center gap-2">
+              <ul className="flex items-center gap-3">
                 {mainNav.map((item) => {
                   const active = isActive(item.href);
                   const targetHash = splitHref(item.href).hash;
@@ -78,7 +78,7 @@ export function Header() {
                       <Link
                         href={item.href}
                         onClick={() => setHash(targetHash)}
-                        className={`relative inline-flex whitespace-nowrap py-2 text-[0.8rem] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                        className={`relative inline-flex whitespace-nowrap py-2 text-[0.83rem] font-medium tracking-[-0.01em] transition-colors duration-200 ${
                           active ? "text-white" : "text-mist-300 hover:text-white"
                         }`}
                         aria-current={

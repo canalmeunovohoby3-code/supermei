@@ -5,7 +5,6 @@ import {
   Handshake,
   Mail,
   MessageCircle,
-  ShoppingBag,
   Wallet,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -29,12 +28,6 @@ const quickLinks = [
     description: "Veja como finanças, vendas, equipe e fornecedores se conectam.",
     href: "/#plataforma",
     icon: Wallet,
-  },
-  {
-    title: "Conheça os planos",
-    description: "Entenda a estrutura de modalidades do SuperMei.",
-    href: "/#planos",
-    icon: ShoppingBag,
   },
   {
     title: "Clube de Fornecedores",

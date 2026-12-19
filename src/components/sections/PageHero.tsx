@@ -16,7 +16,6 @@ type HeroAction = {
  * Composição: texto à esquerda e área visual (mockup) à direita.
  */
 export function PageHero({
-  id,
   eyebrow,
   title,
   description,
@@ -28,7 +27,6 @@ export function PageHero({
   textEffect = "left",
   mediaEffect = "zoom",
 }: {
-  id?: string;
   eyebrow: string;
   title: ReactNode;
   description: string;
@@ -43,10 +41,7 @@ export function PageHero({
   mediaEffect?: RevealVariant;
 }) {
   return (
-    <section
-      id={id}
-      className="relative scroll-mt-24 overflow-hidden bg-ink"
-    >
+    <section className="relative overflow-hidden bg-ink">
       {/* fundo */}
       <div
         aria-hidden="true"
