@@ -78,7 +78,7 @@ export function Pillars() {
           />
           <Reveal variant="right" delay={120} className="shrink-0 lg:pb-1">
             <Link
-              href="/gestao-financeira"
+              href="/#gestao-financeira"
               className="group inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2.5 text-[0.8rem] font-semibold text-ink shadow-card transition-all duration-300 hover:border-ink/25 hover:-translate-y-0.5"
             >
               Explorar a plataforma
@@ -161,7 +161,7 @@ export function Pillars() {
               </div>
 
               <div className="relative z-10 mt-auto pt-8">
-                <CardLink href="/gestao-financeira" tone="lime">
+                <CardLink href="/#gestao-financeira" tone="lime">
                   Explorar gestão financeira
                 </CardLink>
               </div>
@@ -196,7 +196,7 @@ export function Pillars() {
               </div>
 
               <div className="mt-auto pt-8">
-                <CardLink href="/gestao-comercial" tone="dark">
+                <CardLink href="/#gestao-comercial" tone="dark">
                   Explorar gestão comercial
                 </CardLink>
               </div>
@@ -230,7 +230,7 @@ export function Pillars() {
               </div>
 
               <div className="mt-auto pt-8">
-                <CardLink href="/supermei-pro" tone="dark">
+                <CardLink href="/#supermei-pro" tone="dark">
                   Conhecer o SuperMei Pro
                 </CardLink>
               </div>
@@ -282,7 +282,7 @@ export function Pillars() {
               </div>
 
               <div className="relative z-10 mt-auto pt-8">
-                <CardLink href="/clube-de-fornecedores" tone="lime">
+                <CardLink href="/#clube-de-fornecedores" tone="lime">
                   Explorar o clube de fornecedores
                 </CardLink>
               </div>

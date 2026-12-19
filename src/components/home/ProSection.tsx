@@ -18,7 +18,10 @@ const proFeatures = [
 
 export function ProSection() {
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-ink-950">
+    <section
+      id="supermei-pro"
+      className="relative scroll-mt-24 overflow-hidden border-y border-white/[0.06] bg-ink-950"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_45%,rgba(186,253,2,0.09),transparent_55%)]"
@@ -79,7 +82,7 @@ export function ProSection() {
             </Reveal>
 
             <Reveal variant="up" delay={200} className="mt-8">
-              <Button href="/supermei-pro" size="lg" arrow>
+              <Button href="/#supermei-pro" size="lg" arrow>
                 Conhecer o SuperMei Pro
               </Button>
             </Reveal>

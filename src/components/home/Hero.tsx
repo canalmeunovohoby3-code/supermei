@@ -46,7 +46,7 @@ const heroPillars = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink">
+    <section id="inicio" className="relative scroll-mt-24 overflow-hidden bg-ink">
       {/* camadas de fundo */}
       <div
         aria-hidden="true"

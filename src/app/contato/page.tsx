@@ -33,13 +33,13 @@ const quickLinks = [
   {
     title: "Conheça os planos",
     description: "Entenda a estrutura de modalidades do SuperMei.",
-    href: "/planos",
+    href: "/#planos",
     icon: ShoppingBag,
   },
   {
     title: "Clube de Fornecedores",
     description: "Descubra oportunidades para conectar e divulgar seu negócio.",
-    href: "/clube-de-fornecedores",
+    href: "/#clube-de-fornecedores",
     icon: Handshake,
   },
 ];

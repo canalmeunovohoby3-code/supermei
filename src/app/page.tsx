@@ -8,6 +8,11 @@ import { ProSection } from "@/components/home/ProSection";
 import { ClubSection } from "@/components/home/ClubSection";
 import { Ecosystem } from "@/components/home/Ecosystem";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { FinanceContent } from "@/components/areas/FinanceContent";
+import { CommercialContent } from "@/components/areas/CommercialContent";
+import { ProContent } from "@/components/areas/ProContent";
+import { ClubContent } from "@/components/areas/ClubContent";
+import { PlansContent } from "@/components/areas/PlansContent";
 import { appHref } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -23,12 +28,29 @@ export default function HomePage() {
     <>
       <Hero />
       <Pillars />
+
+      {/* Gestão Financeira */}
       <FinanceHighlight />
       <IndicatorsSection />
+      <FinanceContent />
+
+      {/* Gestão Comercial */}
       <CommercialSection />
+      <CommercialContent />
+
+      {/* SuperMei Pro */}
       <ProSection />
+      <ProContent />
+
+      {/* Clube de Fornecedores */}
       <ClubSection />
+      <ClubContent />
+
+      {/* Planos */}
+      <PlansContent />
+
       <Ecosystem />
+
       <CtaSection
         tone="lime"
         eyebrow="Comece agora"

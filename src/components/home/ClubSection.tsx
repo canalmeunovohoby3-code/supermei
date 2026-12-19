@@ -18,7 +18,10 @@ const clubFeatures = [
 
 export function ClubSection() {
   return (
-    <section className="relative overflow-hidden bg-[#031129]">
+    <section
+      id="clube-de-fornecedores"
+      className="relative scroll-mt-24 overflow-hidden bg-[#031129]"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-dots-dark opacity-[0.35] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]"
@@ -43,7 +46,7 @@ export function ClubSection() {
           />
           <Reveal variant="tilt" delay={120} className="shrink-0 lg:pb-1">
             <Button
-              href="/clube-de-fornecedores"
+              href="/#clube-de-fornecedores"
               variant="outline"
               size="lg"
               arrow

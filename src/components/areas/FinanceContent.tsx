@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -16,17 +15,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureSplit } from "@/components/sections/FeatureSplit";
-import { CtaSection } from "@/components/sections/CtaSection";
 import { LaptopMockup } from "@/components/media/LaptopMockup";
 import { WindowMockup } from "@/components/media/WindowMockup";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { appHref } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: "Gestão Financeira",
-  description:
-    "Organize suas movimentações, acompanhe receitas, despesas, fluxo de caixa, histórico financeiro e indicadores do seu negócio com o SuperMei.",
-};
 
 const panelItems = [
   {
@@ -89,7 +81,7 @@ const additionalResources = [
   },
 ];
 
-export default function GestaoFinanceiraPage() {
+export function FinanceContent() {
   return (
     <>
       <PageHero
@@ -105,7 +97,7 @@ export default function GestaoFinanceiraPage() {
         ]}
         actions={[
           { label: "Acessar SuperMei", href: appHref, arrow: true },
-          { label: "Ver planos", href: "/planos", variant: "outline", arrow: true },
+          { label: "Ver planos", href: "/#planos", variant: "outline", arrow: true },
         ]}
         media={
           <div className="relative mx-auto max-w-[620px] pb-8 pt-4">
@@ -322,15 +314,6 @@ export default function GestaoFinanceiraPage() {
           </div>
         </Container>
       </section>
-
-      <CtaSection
-        tone="navy"
-        eyebrow="Gestão Financeira"
-        title="Tenha clareza sobre o dinheiro do seu negócio."
-        description="Organize suas movimentações, acompanhe seus resultados e reúna as informações financeiras do seu negócio em uma única plataforma."
-        primary={{ label: "Acessar SuperMei", href: appHref }}
-        secondary={{ label: "Conhecer os planos", href: "/planos" }}
-      />
     </>
   );
 }

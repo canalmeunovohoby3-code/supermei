@@ -17,7 +17,10 @@ const commercialFeatures = [
 
 export function CommercialSection() {
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section
+      id="gestao-comercial"
+      className="relative scroll-mt-24 overflow-hidden bg-white"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-10 h-[460px] w-[460px] rounded-full bg-lime/[0.08] blur-[120px]"
@@ -43,7 +46,7 @@ export function CommercialSection() {
             </Reveal>
 
             <Reveal variant="up" delay={180} className="mt-9">
-              <Button href="/gestao-comercial" size="lg" arrow>
+              <Button href="/#gestao-comercial" size="lg" arrow>
                 Conhecer gestão comercial
               </Button>
             </Reveal>

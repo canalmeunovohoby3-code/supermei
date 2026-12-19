@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,16 +13,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureSplit } from "@/components/sections/FeatureSplit";
-import { CtaSection } from "@/components/sections/CtaSection";
 import { WindowMockup } from "@/components/media/WindowMockup";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { appHref } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: "Gestão Comercial",
-  description:
-    "Gerencie clientes, produtos, estoque, vendas e recebimentos em uma plataforma que simplifica a rotina comercial do seu negócio.",
-};
 
 const areas = [
   {
@@ -55,7 +47,7 @@ const profitParams = [
   { label: "Reservas", description: "Separe reservas antes de estimar a retirada." },
 ];
 
-export default function GestaoComercialPage() {
+export function CommercialContent() {
   return (
     <>
       <PageHero
@@ -71,7 +63,7 @@ export default function GestaoComercialPage() {
         ]}
         actions={[
           { label: "Acessar SuperMei", href: appHref, arrow: true },
-          { label: "Ver planos", href: "/planos", variant: "outline", arrow: true },
+          { label: "Ver planos", href: "/#planos", variant: "outline", arrow: true },
         ]}
         media={
           <div className="relative mx-auto max-w-[620px] pb-8 pt-4">
@@ -304,15 +296,6 @@ export default function GestaoComercialPage() {
           </div>
         </Container>
       </section>
-
-      <CtaSection
-        tone="navy"
-        eyebrow="Gestão Comercial"
-        title="Organize sua operação comercial em uma única plataforma."
-        description="Clientes, produtos, estoque, vendas e recebimentos reunidos para você acompanhar a rotina do seu negócio com mais clareza."
-        primary={{ label: "Acessar SuperMei", href: appHref }}
-        secondary={{ label: "Falar com a equipe", href: "/contato" }}
-      />
     </>
   );
 }

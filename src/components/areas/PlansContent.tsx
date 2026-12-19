@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,39 +13,31 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
-import { CtaSection } from "@/components/sections/CtaSection";
 import { plansConfig, type Plan } from "@/config/plans";
-import { appHref } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: "Planos",
-  description:
-    "Conheça as modalidades do SuperMei. A estrutura de planos, valores e condições comerciais será apresentada nesta página.",
-};
 
 const platformAreas = [
   {
     label: "Gestão Financeira",
     description: "Receitas, despesas, fluxo de caixa e indicadores.",
-    href: "/gestao-financeira",
+    href: "/#gestao-financeira",
     icon: Wallet,
   },
   {
     label: "Gestão Comercial",
     description: "Clientes, produtos, estoque, vendas e recebimentos.",
-    href: "/gestao-comercial",
+    href: "/#gestao-comercial",
     icon: ShoppingBag,
   },
   {
     label: "SuperMei Pro",
     description: "Vendedores, links de acesso e acompanhamento da equipe.",
-    href: "/supermei-pro",
+    href: "/#supermei-pro",
     icon: Users,
   },
   {
     label: "Clube de Fornecedores",
     description: "Fornecedores, produtos, equipamentos e ofertas.",
-    href: "/clube-de-fornecedores",
+    href: "/#clube-de-fornecedores",
     icon: Handshake,
   },
 ];
@@ -286,7 +277,7 @@ function PlanPlaceholderCard({
   );
 }
 
-export default function PlanosPage() {
+export function PlansContent() {
   const { plans, placeholderCount, placeholderHighlights, note } = plansConfig;
   const isPlaceholder = plans.length === 0;
   const count = isPlaceholder ? placeholderCount : plans.length;
@@ -303,6 +294,7 @@ export default function PlanosPage() {
   return (
     <>
       <PageHero
+        id="planos"
         textEffect="blur"
         eyebrow="Planos"
         title={plansConfig.heroTitle}
@@ -413,15 +405,6 @@ export default function PlanosPage() {
           </div>
         </Container>
       </section>
-
-      <CtaSection
-        tone="navy"
-        eyebrow="Planos"
-        title="Quer entender qual modalidade faz sentido para o seu negócio?"
-        description="Fale com a nossa equipe para conhecer as condições comerciais atuais e tirar suas dúvidas sobre as modalidades do SuperMei."
-        primary={{ label: "Falar com a equipe", href: "/contato" }}
-        secondary={{ label: "Acessar SuperMei", href: appHref }}
-      />
     </>
   );
 }

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   Building2,
   Filter,
@@ -18,16 +17,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureSplit } from "@/components/sections/FeatureSplit";
-import { CtaSection } from "@/components/sections/CtaSection";
 import { WindowMockup } from "@/components/media/WindowMockup";
 import { SlotBox } from "@/components/media/ImageSlot";
 import { appHref } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: "Clube de Fornecedores",
-  description:
-    "Encontre fornecedores, distribuidores, produtos, equipamentos e ofertas para conectar seu negócio a novas oportunidades comerciais.",
-};
 
 const categories = [
   {
@@ -99,7 +91,7 @@ const partnerBenefits = [
   },
 ];
 
-export default function ClubeDeFornecedoresPage() {
+export function ClubContent() {
   return (
     <>
       <PageHero
@@ -428,15 +420,6 @@ export default function ClubeDeFornecedoresPage() {
           </div>
         </Container>
       </section>
-
-      <CtaSection
-        tone="navy"
-        eyebrow="Clube de Fornecedores"
-        title="Conecte seu negócio a novas oportunidades."
-        description="Encontre fornecedores, produtos, equipamentos e ofertas que podem ajudar o seu negócio a crescer, tudo dentro do SuperMei."
-        primary={{ label: "Acessar SuperMei", href: appHref }}
-        secondary={{ label: "Ver planos", href: "/planos" }}
-      />
     </>
   );
 }

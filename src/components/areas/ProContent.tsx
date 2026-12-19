@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   Check,
   Eye,
@@ -11,17 +10,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { FeatureSplit } from "@/components/sections/FeatureSplit";
-import { CtaSection } from "@/components/sections/CtaSection";
 import { WindowMockup } from "@/components/media/WindowMockup";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { ImageSlot } from "@/components/media/ImageSlot";
 import { appHref } from "@/config/site";
-
-export const metadata: Metadata = {
-  title: "SuperMei Pro",
-  description:
-    "Com o SuperMei Pro, cadastre vendedores, compartilhe links de acesso e acompanhe estoque, vendas e recebimentos da sua equipe.",
-};
 
 const roles = [
   {
@@ -51,7 +43,7 @@ const partnerVisibility = [
   "Acesso às informações conforme as permissões do sistema",
 ];
 
-export default function SuperMeiProPage() {
+export function ProContent() {
   return (
     <>
       <PageHero
@@ -265,15 +257,6 @@ export default function SuperMeiProPage() {
             </div>
           </div>
         }
-      />
-
-      <CtaSection
-        tone="navy"
-        eyebrow="SuperMei Pro"
-        title="Mais controle sobre a sua equipe."
-        description="Cadastre vendedores, compartilhe acessos e acompanhe vendas, estoque e recebimentos da sua equipe em uma única plataforma."
-        primary={{ label: "Acessar SuperMei", href: appHref }}
-        secondary={{ label: "Conhecer os planos", href: "/planos" }}
       />
     </>
   );

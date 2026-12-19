@@ -6,23 +6,9 @@
  * contato e estrutura de navegação.
  */
 
-export type AppIcon =
-  | "finance"
-  | "commercial"
-  | "pro"
-  | "club";
-
-export type NavChild = {
-  label: string;
-  href: string;
-  description: string;
-  icon: AppIcon;
-};
-
 export type NavItem = {
   label: string;
-  href?: string;
-  children?: NavChild[];
+  href: string;
 };
 
 export const siteConfig = {
@@ -73,49 +59,24 @@ export const siteConfig = {
 
 export const appHref: string = siteConfig.appUrl || "/contato";
 
-export const platformNav: NavChild[] = [
-  {
-    label: "Gestão Financeira",
-    href: "/gestao-financeira",
-    description: "Receitas, despesas, fluxo de caixa e indicadores.",
-    icon: "finance",
-  },
-  {
-    label: "Gestão Comercial",
-    href: "/gestao-comercial",
-    description: "Clientes, produtos, estoque, vendas e recebimentos.",
-    icon: "commercial",
-  },
-  {
-    label: "SuperMei Pro",
-    href: "/supermei-pro",
-    description: "Gestão de vendedores, equipe e resultados.",
-    icon: "pro",
-  },
-  {
-    label: "Clube de Fornecedores",
-    href: "/clube-de-fornecedores",
-    description: "Fornecedores, produtos e novas oportunidades.",
-    icon: "club",
-  },
-];
-
 export const mainNav: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "Plataforma", children: platformNav },
-  { label: "SuperMei Pro", href: "/supermei-pro" },
-  { label: "Clube de Fornecedores", href: "/clube-de-fornecedores" },
-  { label: "Planos", href: "/planos" },
+  { label: "Início", href: "/#inicio" },
+  { label: "Plataforma", href: "/#plataforma" },
+  { label: "Gestão Financeira", href: "/#gestao-financeira" },
+  { label: "Gestão Comercial", href: "/#gestao-comercial" },
+  { label: "SuperMei Pro", href: "/#supermei-pro" },
+  { label: "Clube de Fornecedores", href: "/#clube-de-fornecedores" },
+  { label: "Planos", href: "/#planos" },
   { label: "Contato", href: "/contato" },
 ];
 
 export const footerNav = {
   plataforma: [
-    { label: "Gestão Financeira", href: "/gestao-financeira" },
-    { label: "Gestão Comercial", href: "/gestao-comercial" },
-    { label: "SuperMei Pro", href: "/supermei-pro" },
-    { label: "Clube de Fornecedores", href: "/clube-de-fornecedores" },
-    { label: "Planos", href: "/planos" },
+    { label: "Gestão Financeira", href: "/#gestao-financeira" },
+    { label: "Gestão Comercial", href: "/#gestao-comercial" },
+    { label: "SuperMei Pro", href: "/#supermei-pro" },
+    { label: "Clube de Fornecedores", href: "/#clube-de-fornecedores" },
+    { label: "Planos", href: "/#planos" },
     { label: "Contato", href: "/contato" },
   ],
   institucional: [

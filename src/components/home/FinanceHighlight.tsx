@@ -17,7 +17,10 @@ const financeFeatures = [
 
 export function FinanceHighlight() {
   return (
-    <section className="relative overflow-hidden bg-ink">
+    <section
+      id="gestao-financeira"
+      className="relative scroll-mt-24 overflow-hidden bg-ink"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid-dark opacity-50 [mask-image:radial-gradient(ellipse_at_30%_40%,black,transparent_70%)]"
@@ -47,7 +50,7 @@ export function FinanceHighlight() {
             </Reveal>
 
             <Reveal variant="left" delay={180} className="mt-9">
-              <Button href="/gestao-financeira" variant="outline" size="lg" arrow>
+              <Button href="/#gestao-financeira" variant="outline" size="lg" arrow>
                 Conhecer gestão financeira
               </Button>
             </Reveal>
